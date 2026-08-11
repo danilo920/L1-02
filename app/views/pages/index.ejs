@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 1 Exercício 2</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <h1>Classficação de Dias</h1>
+
+<% 
+        let cssErro = {"dia":""}
+        let msgErro = {"dia":""}
+
+        if(listaErros){
+            listaErros.errors.forEach( (itemErro) =>{
+                if(itemErro.path == "idade"){
+                    cssErro.dia = "erro";
+                    msgErro.dia = itemErro.msg
+                }
+            }
+
+            )       
+        }
+    
+    %>
+
+    <form action="/classificar" method="post">
+        <label for="dia">Digite um numero correspondente ao dia da semana:</label> <br>
+        <input type="text" name="dia" id="dia" value="<%= valores.dia %>" class="cssErro.dia"> <span><%= msgErro.dia %></span> <br>
+        <button type="submit">Classificar</button>
+    </form>
+
+<% 
+    
+        if(resultado){
+            // - chegou dados do servidor
+        %>
+            <h2>Dia: <%= resultado.categoria %>    </h2>
+        <%
+        }else{
+            // - não chegou dados do servidor
+        %>
+            <h2>Não temos dados retornando do servidor</h2>
+            <%
+        }
+    
+    %>
+
+</body>
+</html>
